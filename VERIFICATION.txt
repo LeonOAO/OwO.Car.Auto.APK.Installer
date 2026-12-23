@@ -1,0 +1,1 @@
+Static: onResume auto-check, bounded retry, diagnostic, reinstall action, no INTERNET permission. ZIP CRC checked. No Gradle/Android SDK or device available; build/runtime unverified.
