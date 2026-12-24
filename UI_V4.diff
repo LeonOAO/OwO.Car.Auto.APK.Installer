@@ -1,0 +1,27 @@
+--- MainActivity.before
++++ MainActivity.after
+@@ -5,11 +5,11 @@
+  @Override public void onCreate(Bundle b){super.onCreate(b);ScrollView sc=new ScrollView(this);root=new LinearLayout(this);root.setOrientation(1);root.setPadding(dp(16),dp(18),dp(16),dp(26));sc.setBackgroundColor(Color.rgb(255,248,238));sc.addView(root);setContentView(sc);
+   TextView title=new TextView(this);title.setText("OwO Car Auto APK Installer");title.setTextSize(22);title.setSingleLine(true);title.setMaxLines(1);title.setAutoSizeTextTypeUniformWithConfiguration(12,22,1,android.util.TypedValue.COMPLEX_UNIT_SP);title.setTypeface(null,Typeface.BOLD);title.setTextColor(Color.rgb(181,87,122));title.setGravity(Gravity.CENTER);title.setPadding(0,dp(8),0,dp(14));root.addView(title);
+   button("1. 選取 APK 安裝套件",()->{if(!busy){Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("application/vnd.android.package-archive").addCategory(Intent.CATEGORY_OPENABLE);i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/vnd.android.package-archive","application/octet-stream"});startActivityForResult(i,PICK);}});
+-  packageName=new EditText(this);packageName.setSingleLine(true);packageName.setHint("新套件名稱");packageName.setTextColor(Color.rgb(107,66,38));packageName.setHintTextColor(Color.rgb(168,139,118));packageName.setPadding(dp(16),dp(14),dp(16),dp(14));packageName.setBackground(round(Color.WHITE,Color.rgb(243,215,194),18));addSpace(12);root.addView(packageName);
++  packageName=new EditText(this);packageName.setSingleLine(true);packageName.setHint("tw.owo.carstream.test");packageName.setTextSize(15);packageName.setTextColor(Color.rgb(107,66,38));packageName.setHintTextColor(Color.rgb(168,139,118));packageName.setPadding(dp(16),dp(14),dp(16),dp(14));packageName.setBackground(round(Color.WHITE,Color.rgb(243,215,194),18));fieldLabel("自訂 APK 套件名稱");root.addView(packageName);
+   prepare=button("2. 修改套件識別名稱與私有金鑰重簽",this::transform);prepare.setEnabled(false);
+   direct=button("3. 安裝原始套件（保留原始簽章）",this::installOriginal);direct.setEnabled(false);
+   install=button("4. 安裝修改套件（使用新簽章）",this::install);install.setEnabled(false);
+-  sourceHint=new CheckBox(this);sourceHint.setText("請求標記 Google Play 安裝來源");sourceHint.setTextColor(Color.rgb(107,66,38));sourceHint.setTextSize(15);sourceHint.setSingleLine(true);sourceHint.setMaxLines(1);sourceHint.setAutoSizeTextTypeUniformWithConfiguration(11,15,1,android.util.TypedValue.COMPLEX_UNIT_SP);sourceHint.setPadding(dp(8),dp(10),dp(8),dp(10));sourceHint.setBackground(round(Color.rgb(255,253,248),Color.rgb(243,215,194),20));addSpace(12);root.addView(sourceHint);
++  sourceHint=new CheckBox(this);sourceHint.setText("請求標記 Google Play 安裝來源");sourceHint.setTextColor(Color.rgb(107,66,38));sourceHint.setTextSize(15);sourceHint.setSingleLine(true);sourceHint.setMaxLines(1);sourceHint.setAutoSizeTextTypeUniformWithConfiguration(8,15,1,android.util.TypedValue.COMPLEX_UNIT_SP);sourceHint.setGravity(Gravity.CENTER_VERTICAL);sourceHint.setPadding(dp(16),dp(6),dp(16),dp(6));sourceHint.setBackground(round(Color.rgb(255,253,248),Color.rgb(243,215,194),24));addSpace(10);root.addView(sourceHint,new LinearLayout.LayoutParams(-1,dp(54)));
+   diagnose=button("5. 檢測應用程式安裝來源",this::diagnose);diagnose.setEnabled(false);
+   retry=button("6. 呼叫系統套件安裝器重新安裝",this::install);retry.setEnabled(false);
+   status=text("尚未選擇 APK");
+@@ -20,6 +20,10 @@
+  private void addSpace(int height){View v=new View(this);root.addView(v,new LinearLayout.LayoutParams(1,dp(height)));}
+  private TextView text(String s){TextView t=new TextView(this);t.setText(s);t.setTextSize(15);t.setTextColor(Color.rgb(107,66,38));t.setPadding(dp(18),dp(22),dp(18),dp(22));t.setBackground(round(Color.rgb(255,253,248),Color.rgb(243,215,194),24));addSpace(12);root.addView(t,new LinearLayout.LayoutParams(-1,-2));return t;}
+  private Button button(String s,Runnable r){Button b=new Button(this);b.setText(s);b.setTextSize(14);b.setSingleLine(true);b.setMaxLines(1);b.setAutoSizeTextTypeUniformWithConfiguration(6,15,1,android.util.TypedValue.COMPLEX_UNIT_SP);b.setGravity(Gravity.CENTER);b.setAllCaps(false);b.setTypeface(null,Typeface.BOLD);b.setTextColor(Color.WHITE);b.setBackground(round(Color.rgb(236,122,156),Color.rgb(181,87,122),24));b.setPadding(dp(8),dp(6),dp(8),dp(6));addSpace(10);root.addView(b,new LinearLayout.LayoutParams(-1,dp(54)));b.setOnClickListener(v->r.run());return b;}
++ private void fieldLabel(String s){
++  TextView t=new TextView(this);t.setText(s);t.setTextSize(14);t.setSingleLine(true);t.setMaxLines(1);t.setTypeface(null,Typeface.BOLD);t.setTextColor(Color.rgb(181,87,122));t.setPadding(dp(6),0,dp(6),dp(6));
++  addSpace(10);root.addView(t,new LinearLayout.LayoutParams(-1,-2));
++ }
+  private void disclaimer(){
+   String head="免責聲明\n";
+   String body="本工具僅處理你自行選取的 APK，請只用於你擁有或已取得授權修改的 APK。修改套件識別名稱並重新簽署會改變 APK 身分，無法覆蓋原作者版本，可能造成登入、更新、Provider 或簽章檢查失效。安裝來源標記只是向系統提出的請求，不代表 Google Play 真實下載紀錄，也不保證車機顯示。使用本工具所造成的任何損失或後果，由使用者自行承擔。";
