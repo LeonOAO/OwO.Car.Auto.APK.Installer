@@ -1,0 +1,2 @@
+V6: centered package field label and input text both horizontally and vertically; centered checkbox group within full-width 54dp row, preserving 20dp side margins and toggle behavior; changed step 2 confirmation sentence; status logical lines have blank lines between them; disclaimer heading separated by blank line. All install/signing methods unchanged. Not built or tested on Android device.
+Status messages are displayed with one blank line between logical lines via showStatus; no stored values are changed.
