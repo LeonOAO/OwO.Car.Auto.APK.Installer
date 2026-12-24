@@ -1,0 +1,2 @@
+V7 UI text only: concise log messages (Shopping Helper style); every log line keeps the same font size; a line wider than the card ends with "..." instead of shrinking; SHA-256 shown as first8...last8; disclaimer uses one common size for all lines. Install, signing, source-check and click logic unchanged (token counts compared). Not built / not run on a device.
+V8: first line of every log block and the disclaimer heading are wrapped in 【】, matching the Shopping Helper log format. Logic unchanged (token counts compared). Not built / not run on a device.
