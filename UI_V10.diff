@@ -1,0 +1,15 @@
+--- MainActivity.before
++++ MainActivity.after
+@@ -31,9 +31,9 @@
+   addSpace(12);root.addView(f,new LinearLayout.LayoutParams(-1,-2));f.setText(first);return f;
+  }
+  private Button logButton(String s,int fill,int stroke,int textColor,Runnable r){
+-  Button b=new Button(this);b.setText(s);b.setTextSize(14);b.setSingleLine(true);b.setMaxLines(1);b.setAutoSizeTextTypeUniformWithConfiguration(6,15,1,android.util.TypedValue.COMPLEX_UNIT_SP);b.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);b.setAllCaps(false);b.setTypeface(null,Typeface.BOLD);b.setTextColor(textColor);
+-  GradientDrawable d=new GradientDrawable();d.setColor(fill);d.setCornerRadius(dp(24));d.setStroke(Math.max(1,dp(2)*3/4),stroke);b.setBackground(d);
+-  b.setPadding(dp(20),dp(6),dp(14),dp(6));b.setOnClickListener(v->r.run());return b;
++  Button b=new Button(this);b.setText(s);b.setTextSize(14);b.setSingleLine(true);b.setMaxLines(1);b.setAutoSizeTextTypeUniformWithConfiguration(6,15,1,android.util.TypedValue.COMPLEX_UNIT_SP);b.setGravity(Gravity.CENTER);b.setAllCaps(false);b.setTypeface(null,Typeface.BOLD);b.setTextColor(textColor);
++  GradientDrawable d=new GradientDrawable();d.setColor(fill);d.setCornerRadius(dp(24));d.setStroke(Math.max(1,dp(2)*3/4),stroke);b.setBackground(d);b.setStateListAnimator(null);b.setElevation(0f);b.setTranslationZ(0f);
++  b.setPadding(dp(14),dp(6),dp(14),dp(6));b.setOnClickListener(v->r.run());return b;
+  }
+  private void logButtons(){
+   LinearLayout row=new LinearLayout(this);row.setOrientation(LinearLayout.HORIZONTAL);

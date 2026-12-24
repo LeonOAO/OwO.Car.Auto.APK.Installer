@@ -1,0 +1,11 @@
+--- MainActivity.before
++++ MainActivity.after
+@@ -19,7 +19,7 @@
+  private GradientDrawable round(int fill,int stroke,int radius){GradientDrawable d=new GradientDrawable();d.setColor(fill);d.setCornerRadius(dp(radius));d.setStroke(dp(2),stroke);return d;}
+  private void addSpace(int height){View v=new View(this);root.addView(v,new LinearLayout.LayoutParams(1,dp(height)));}
+  private TextView text(String s){TextView t=new TextView(this);t.setText(s);t.setTextSize(15);t.setTextColor(Color.rgb(107,66,38));t.setPadding(dp(18),dp(22),dp(18),dp(22));t.setBackground(round(Color.rgb(255,253,248),Color.rgb(243,215,194),24));addSpace(12);root.addView(t,new LinearLayout.LayoutParams(-1,-2));return t;}
+- private Button button(String s,Runnable r){Button b=new Button(this);b.setText(s);b.setTextSize(14);b.setSingleLine(true);b.setMaxLines(1);b.setAutoSizeTextTypeUniformWithConfiguration(6,15,1,android.util.TypedValue.COMPLEX_UNIT_SP);b.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);b.setAllCaps(false);b.setTypeface(null,Typeface.BOLD);b.setTextColor(Color.WHITE);b.setBackground(round(Color.rgb(236,122,156),Color.rgb(181,87,122),24));b.setPadding(dp(20),dp(6),dp(14),dp(6));addSpace(10);root.addView(b,new LinearLayout.LayoutParams(-1,dp(54)));b.setOnClickListener(v->r.run());return b;}
++ private Button button(String s,Runnable r){Button b=new Button(this);b.setText(s);b.setTextSize(14);b.setSingleLine(true);b.setMaxLines(1);b.setAutoSizeTextTypeUniformWithConfiguration(6,15,1,android.util.TypedValue.COMPLEX_UNIT_SP);b.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);b.setAllCaps(false);b.setTypeface(null,Typeface.BOLD);b.setTextColor(Color.WHITE);b.setBackground(round(Color.rgb(236,122,156),Color.rgb(181,87,122),24));b.setStateListAnimator(null);b.setElevation(0f);b.setTranslationZ(0f);b.setPadding(dp(20),dp(6),dp(14),dp(6));addSpace(10);root.addView(b,new LinearLayout.LayoutParams(-1,dp(54)));b.setOnClickListener(v->r.run());return b;}
+  private static String nv(String v){return v==null||v.length()==0?"無":v;}
+  private void fieldLabel(String s){
+   TextView t=new TextView(this);t.setText(s);t.setTextSize(14);t.setSingleLine(true);t.setMaxLines(1);t.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);t.setTypeface(null,Typeface.BOLD);t.setTextColor(Color.rgb(181,87,122));t.setPadding(dp(16),0,dp(6),dp(6));
