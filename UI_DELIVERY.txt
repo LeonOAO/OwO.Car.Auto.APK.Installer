@@ -1,0 +1,1 @@
+OwO Clean Installer v1.0.0: supplied pine-green/sage-green launcher icon integrated. Six buttons are single-line and auto-size from 14sp to 7sp; button height 56dp. No installation or signing method was edited. If the display is too narrow even at 7sp, Android may ellipsize text rather than wrap. Build and device UI remain unverified.
