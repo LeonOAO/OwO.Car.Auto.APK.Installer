@@ -1,0 +1,1 @@
+UI-only. Six button labels use the user-specified full text. Buttons are single line (setSingleLine/maxLines=1) and auto-size 15sp down to 6sp; side padding 8dp. Click listeners, install, signing and source-check logic are unchanged. Build and device rendering not verified.
