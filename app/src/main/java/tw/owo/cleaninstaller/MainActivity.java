@@ -12,7 +12,7 @@ public class MainActivity extends Activity {
   sourceHint=new CheckBox(this);sourceHint.setText("請求標記 Google Play 安裝來源");sourceHint.setTextColor(Color.rgb(107,66,38));sourceHint.setTextSize(15);sourceHint.setSingleLine(true);sourceHint.setMaxLines(1);sourceHint.setAutoSizeTextTypeUniformWithConfiguration(8,15,1,android.util.TypedValue.COMPLEX_UNIT_SP);sourceHint.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);sourceHint.setPadding(0,0,0,0);LinearLayout srcRow=new LinearLayout(this);srcRow.setOrientation(LinearLayout.HORIZONTAL);srcRow.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);srcRow.setPadding(dp(20),0,dp(14),0);srcRow.setBackground(round(Color.rgb(255,253,248),Color.rgb(243,215,194),24));srcRow.setOnClickListener(v->sourceHint.toggle());srcRow.addView(sourceHint,new LinearLayout.LayoutParams(0,-1,1f));addSpace(10);root.addView(srcRow,new LinearLayout.LayoutParams(-1,dp(54)));
   diagnose=button("5. 檢測應用程式安裝來源",this::diagnose);diagnose.setEnabled(false);
   retry=button("6. 呼叫系統套件安裝器重新安裝",this::install);retry.setEnabled(false);
-  status=logView("【尚未選擇 APK】");
+  status=logView("【尚未選擇 APK】");logButtons();
   disclaimer();
  }
  private int dp(int v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
@@ -20,7 +20,6 @@ public class MainActivity extends Activity {
  private void addSpace(int height){View v=new View(this);root.addView(v,new LinearLayout.LayoutParams(1,dp(height)));}
  private TextView text(String s){TextView t=new TextView(this);t.setText(s);t.setTextSize(15);t.setTextColor(Color.rgb(107,66,38));t.setPadding(dp(18),dp(22),dp(18),dp(22));t.setBackground(round(Color.rgb(255,253,248),Color.rgb(243,215,194),24));addSpace(12);root.addView(t,new LinearLayout.LayoutParams(-1,-2));return t;}
  private Button button(String s,Runnable r){Button b=new Button(this);b.setText(s);b.setTextSize(14);b.setSingleLine(true);b.setMaxLines(1);b.setAutoSizeTextTypeUniformWithConfiguration(6,15,1,android.util.TypedValue.COMPLEX_UNIT_SP);b.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);b.setAllCaps(false);b.setTypeface(null,Typeface.BOLD);b.setTextColor(Color.WHITE);b.setBackground(round(Color.rgb(236,122,156),Color.rgb(181,87,122),24));b.setPadding(dp(20),dp(6),dp(14),dp(6));addSpace(10);root.addView(b,new LinearLayout.LayoutParams(-1,dp(54)));b.setOnClickListener(v->r.run());return b;}
- private static String shortHash(String h){return h!=null&&h.length()>20?h.substring(0,8)+"..."+h.substring(h.length()-8):String.valueOf(h);}
  private static String nv(String v){return v==null||v.length()==0?"無":v;}
  private void fieldLabel(String s){
   TextView t=new TextView(this);t.setText(s);t.setTextSize(14);t.setSingleLine(true);t.setMaxLines(1);t.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);t.setTypeface(null,Typeface.BOLD);t.setTextColor(Color.rgb(181,87,122));t.setPadding(dp(16),0,dp(6),dp(6));
@@ -31,6 +30,27 @@ public class MainActivity extends Activity {
   GradientDrawable d=new GradientDrawable();d.setColor(Color.rgb(255,243,220));d.setCornerRadius(dp(22));d.setStroke(dp(2),Color.rgb(232,176,122),dp(7),dp(4));f.setBackground(d);
   addSpace(12);root.addView(f,new LinearLayout.LayoutParams(-1,-2));f.setText(first);return f;
  }
+ private Button logButton(String s,int fill,int stroke,int textColor,Runnable r){
+  Button b=new Button(this);b.setText(s);b.setTextSize(14);b.setSingleLine(true);b.setMaxLines(1);b.setAutoSizeTextTypeUniformWithConfiguration(6,15,1,android.util.TypedValue.COMPLEX_UNIT_SP);b.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);b.setAllCaps(false);b.setTypeface(null,Typeface.BOLD);b.setTextColor(textColor);
+  GradientDrawable d=new GradientDrawable();d.setColor(fill);d.setCornerRadius(dp(24));d.setStroke(Math.max(1,dp(2)*3/4),stroke);b.setBackground(d);
+  b.setPadding(dp(20),dp(6),dp(14),dp(6));b.setOnClickListener(v->r.run());return b;
+ }
+ private void logButtons(){
+  LinearLayout row=new LinearLayout(this);row.setOrientation(LinearLayout.HORIZONTAL);
+  Button copy=logButton("複製",Color.rgb(255,234,240),Color.rgb(236,122,156),Color.rgb(181,87,122),this::copyLog);
+  Button clear=logButton("清除",Color.rgb(255,240,243),Color.rgb(224,108,108),Color.rgb(224,108,108),this::clearLog);
+  row.addView(copy,new LinearLayout.LayoutParams(0,-1,1f));
+  row.addView(new View(this),new LinearLayout.LayoutParams(dp(8),1));
+  row.addView(clear,new LinearLayout.LayoutParams(0,-1,1f));
+  addSpace(10);root.addView(row,new LinearLayout.LayoutParams(-1,dp(54)));
+ }
+ private void copyLog(){
+  String text=((FitLogView)status).fullText();
+  if(text.length()==0){Toast.makeText(this,"沒有可複製的訊息。",Toast.LENGTH_SHORT).show();return;}
+  try{((ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("操作日誌",text));Toast.makeText(this,"訊息已複製。",Toast.LENGTH_SHORT).show();}
+  catch(Exception e){Toast.makeText(this,"複製失敗：內容過大（"+text.length()+" 字），超過系統剪貼簿上限。",Toast.LENGTH_SHORT).show();}
+ }
+ private void clearLog(){status.setText("");Toast.makeText(this,"訊息已清除。",Toast.LENGTH_SHORT).show();}
  private void disclaimer(){
   FitLogView t=new FitLogView(this);t.setFit(true);t.setBoldFirst(true);t.setTextSize(12);t.setTextColor(Color.rgb(140,104,82));t.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);t.setPadding(dp(16),dp(14),dp(16),dp(14));t.setBackground(round(Color.rgb(255,253,248),Color.rgb(243,215,194),22));
   addSpace(16);root.addView(t,new LinearLayout.LayoutParams(-1,-2));
@@ -44,6 +64,7 @@ public class MainActivity extends Activity {
   FitLogView(Context c){super(c);ready=true;}
   void setBoldFirst(boolean v){boldFirst=v;}
   void setFit(boolean v){fit=v;}
+  String fullText(){java.util.ArrayList<String> l=new java.util.ArrayList<>();for(String part:raw.split("\r?\n"))if(part.trim().length()>0)l.add(part.trim());return android.text.TextUtils.join("\n\n",l);}
   @Override public void setText(CharSequence t,BufferType type){if(!ready||rendering){super.setText(t,type);return;}raw=t==null?"":t.toString();render();}
   @Override protected void onSizeChanged(int w,int h,int ow,int oh){super.onSizeChanged(w,h,ow,oh);if(ready&&w!=ow)post(this::render);}
   private String clip(String s,android.graphics.Paint p,int avail){
@@ -57,6 +78,7 @@ public class MainActivity extends Activity {
    if(!ready)return;
    java.util.ArrayList<String> lines=new java.util.ArrayList<>();
    for(String part:raw.split("\\r?\\n"))if(part.trim().length()>0)lines.add(part.trim());
+   boolean shown=!lines.isEmpty();boolean wasGone=getVisibility()==View.GONE;setVisibility(shown?View.VISIBLE:View.GONE);if(shown&&wasGone)post(this::render);
    int avail=getWidth()-getPaddingLeft()-getPaddingRight();
    android.graphics.Paint p=new android.graphics.Paint(getPaint());p.setTextSize(getTextSize());
    float scale=1f;
@@ -69,10 +91,10 @@ public class MainActivity extends Activity {
    rendering=true;super.setText(sp,BufferType.SPANNABLE);rendering=false;
   }
  }
- @Override protected void onActivityResult(int r,int result,Intent data){super.onActivityResult(r,result,data);if(r!=PICK||result!=RESULT_OK||data==null)return;busy=true;prepare.setEnabled(false);install.setEnabled(false);status.setText("【讀取中】\n正在讀取 APK");Uri uri=data.getData();new Thread(()->{try{File f=new File(getCacheDir(),"source.apk");try(InputStream in=getContentResolver().openInputStream(uri);OutputStream out=new FileOutputStream(f)){byte[] buf=new byte[65536];long n=0;int k;while((k=in.read(buf))!=-1){n+=k;if(n>500L*1024*1024)throw new IOException("APK 超過 500 MB");out.write(buf,0,k);}}PackageInfo info=getPackageManager().getPackageArchiveInfo(f.getAbsolutePath(),0);if(info==null)throw new IOException("不是有效的單一 APK");String hash=sha(f);runOnUiThread(()->{selected=f;ready=null;packageName.setText(info.packageName+".owo");status.setText("【讀取完成】\n原包名："+info.packageName+"\n版本："+info.versionName+"\nSHA-256："+shortHash(hash));busy=false;prepare.setEnabled(true);direct.setEnabled(true);diagnose.setEnabled(true);inspectedPackage=info.packageName;});}catch(Exception e){runOnUiThread(()->{busy=false;status.setText("【讀取失敗】\n"+nv(e.getMessage()));});}}).start();}
+ @Override protected void onActivityResult(int r,int result,Intent data){super.onActivityResult(r,result,data);if(r!=PICK||result!=RESULT_OK||data==null)return;busy=true;prepare.setEnabled(false);install.setEnabled(false);status.setText("【讀取中】\n正在讀取 APK");Uri uri=data.getData();new Thread(()->{try{File f=new File(getCacheDir(),"source.apk");try(InputStream in=getContentResolver().openInputStream(uri);OutputStream out=new FileOutputStream(f)){byte[] buf=new byte[65536];long n=0;int k;while((k=in.read(buf))!=-1){n+=k;if(n>500L*1024*1024)throw new IOException("APK 超過 500 MB");out.write(buf,0,k);}}PackageInfo info=getPackageManager().getPackageArchiveInfo(f.getAbsolutePath(),0);if(info==null)throw new IOException("不是有效的單一 APK");String hash=sha(f);runOnUiThread(()->{selected=f;ready=null;packageName.setText(info.packageName+".owo");status.setText("【讀取完成】\n原包名："+info.packageName+"\n版本："+info.versionName+"\nSHA-256："+hash);busy=false;prepare.setEnabled(true);direct.setEnabled(true);diagnose.setEnabled(true);inspectedPackage=info.packageName;});}catch(Exception e){runOnUiThread(()->{busy=false;status.setText("【讀取失敗】\n"+nv(e.getMessage()));});}}).start();}
  private static String sha(File f)throws Exception{MessageDigest md=MessageDigest.getInstance("SHA-256");try(InputStream in=new FileInputStream(f)){byte[] b=new byte[32768];int n;while((n=in.read(b))!=-1)md.update(b,0,n);}StringBuilder sb=new StringBuilder();for(byte b:md.digest())sb.append(String.format(Locale.ROOT,"%02x",b&255));return sb.toString();}
  private void transform(){if(busy||selected==null)return;String name=packageName.getText().toString().trim();if(!name.matches("[a-zA-Z_][a-zA-Z0-9_]*(\\.[a-zA-Z_][a-zA-Z0-9_]*)+")){packageName.setError("請填合法包名");return;}
- new AlertDialog.Builder(this).setTitle("確認重製").setMessage("將修改套件名稱並重新簽署，可能影響登入、更新與簽章驗證。\n\n是否繼續？").setNegativeButton("取消",null).setPositiveButton("繼續",(d,w)->{busy=true;prepare.setEnabled(false);install.setEnabled(false);status.setText("【重簽處理中】\n正在重建與簽署");new Thread(()->{File output=new File(getFilesDir(),"ready.apk");try{ApkTransform.transform(this,selected,output,name);PackageInfo info=getPackageManager().getPackageArchiveInfo(output.getAbsolutePath(),0);if(info==null||!name.equals(info.packageName))throw new IOException("輸出包名驗證失敗");String hash=sha(output);runOnUiThread(()->{ready=output;inspectedPackage=name;busy=false;prepare.setEnabled(true);install.setEnabled(true);status.setText("【重簽完成】\n新包名："+name+"\nSHA-256："+shortHash(hash));});}catch(Exception e){output.delete();runOnUiThread(()->{busy=false;prepare.setEnabled(true);status.setText("【處理失敗】\n"+e.getClass().getSimpleName()+"\n"+nv(e.getMessage()));});}}).start();}).show();}
+ new AlertDialog.Builder(this).setTitle("確認重製").setMessage("將修改套件名稱並重新簽署，可能影響登入、更新與簽章驗證。\n\n是否繼續？").setNegativeButton("取消",null).setPositiveButton("繼續",(d,w)->{busy=true;prepare.setEnabled(false);install.setEnabled(false);status.setText("【重簽處理中】\n正在重建與簽署");new Thread(()->{File output=new File(getFilesDir(),"ready.apk");try{ApkTransform.transform(this,selected,output,name);PackageInfo info=getPackageManager().getPackageArchiveInfo(output.getAbsolutePath(),0);if(info==null||!name.equals(info.packageName))throw new IOException("輸出包名驗證失敗");String hash=sha(output);runOnUiThread(()->{ready=output;inspectedPackage=name;busy=false;prepare.setEnabled(true);install.setEnabled(true);status.setText("【重簽完成】\n新包名："+name+"\nSHA-256："+hash);});}catch(Exception e){output.delete();runOnUiThread(()->{busy=false;prepare.setEnabled(true);status.setText("【處理失敗】\n"+e.getClass().getSimpleName()+"\n"+nv(e.getMessage()));});}}).start();}).show();}
  private void installOriginal(){if(selected==null||!selected.isFile())return;try{java.nio.file.Files.copy(selected.toPath(),new File(getFilesDir(),"ready.apk").toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);ready=new File(getFilesDir(),"ready.apk");inspectedPackage=getPackageManager().getPackageArchiveInfo(ready.getAbsolutePath(),0).packageName;install();}catch(Exception e){status.setText("【準備失敗】\n"+nv(e.getMessage()));}}
  @Override protected void onResume(){super.onResume();if(installPending){checkAttempts=0;checkHandler.postDelayed(this::checkAfterInstall,800);}}
  @Override protected void onDestroy(){checkHandler.removeCallbacksAndMessages(null);super.onDestroy();}
