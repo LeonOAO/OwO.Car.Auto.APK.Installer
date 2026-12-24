@@ -1,0 +1,1 @@
+UI-only: strawberry cream palette, rounded cards/buttons, spacing, title, input and checkbox styling. Original action callbacks and installer logic preserved.
