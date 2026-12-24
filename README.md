@@ -1,4 +1,4 @@
-# OwO Clean Installer (prototype)
+# OwO Car Auto APK Installer (prototype)
 
 Independent, offline Android 8+ APK transformer/installer. Does not reuse AAAD or KingInstaller code. No Root, Shizuku, network permission, telemetry, APK downloads, installer-source spoofing, or system settings writes.
 
@@ -11,7 +11,7 @@ Independent, offline Android 8+ APK transformer/installer. Does not reuse AAAD o
 
 **Security:** No INTERNET permission. Only app-private storage for inputs/outputs and a content provider restricted to `ready.apk`. AndroidKeyStore private key is not exported. No remote data transfer or root/shell commands. Android OS and the installed target APK have independent behaviors and network permissions.
 
-**Build:** Put this project at the root of a GitHub repository and run Actions > Build Clean Installer APK > Run workflow. It builds a debug APK. This environment has no Android SDK or Gradle, so compilation and runtime behavior are **not verified**. If the dependency versions or AndroidKeyStore signer integration fail, use the GitHub Actions error to diagnose. Do not use the result on your main phone without testing on a spare Android 13 device.
+**Build:** Put this project at the root of a GitHub repository and run Actions > Build Car Auto APK Installer > Run workflow. It builds a debug APK. This environment has no Android SDK or Gradle, so compilation and runtime behavior are **not verified**. If the dependency versions or AndroidKeyStore signer integration fail, use the GitHub Actions error to diagnose. Do not use the result on your main phone without testing on a spare Android 13 device.
 
 Dependencies: Android Gradle Plugin 8.7.3; ARSCLib 1.3.8 (Apache-2.0); Google apksig 8.7.3.
 
@@ -33,4 +33,4 @@ Dependencies: Android Gradle Plugin 8.7.3; ARSCLib 1.3.8 (Apache-2.0); Google ap
 安裝器返回前景後，最多重試 6 次查詢系統的安裝來源紀錄，顯示 Installing/Initiating/Originating。來源不符或檢查失敗時，提供手動檢查及重新開啟系統安裝器。沒有 Root 或 Shizuku 時，不執行無權限的安裝後來源改寫。
 
 ### 隱私與安全邊界
-OwO Clean Installer Manifest 不宣告 INTERNET 權限；程式不包含網路請求、遠端上傳、挖礦或常駐背景服務。這只適用於本工具本身，不代表由它安裝的第三方 APK 安全。第三方 APK 擁有各自的權限、網路行為與程式碼，安裝前仍需獨立檢查。
+OwO Car Auto APK Installer Manifest 不宣告 INTERNET 權限；程式不包含網路請求、遠端上傳、挖礦或常駐背景服務。這只適用於本工具本身，不代表由它安裝的第三方 APK 安全。第三方 APK 擁有各自的權限、網路行為與程式碼，安裝前仍需獨立檢查。

@@ -1,4 +1,4 @@
-name: Build Clean Installer APK
+name: Build Car Auto APK Installer
 on:
   workflow_dispatch:
   push:
@@ -28,7 +28,7 @@ jobs:
           sha256sum app/build/outputs/apk/debug/app-debug.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: OwO-Clean-Installer-debug
+          name: OwO-Car-Auto-APK-Installer-debug
           path: |
             app/build/outputs/apk/debug/app-debug.apk
             SHA256SUMS.txt
